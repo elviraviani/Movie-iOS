@@ -5,7 +5,7 @@ struct HomeView: View {
 
     var body: some View {
         ZStack {
-            CineScopeTheme.background.ignoresSafeArea()
+            MovieTheme.background.ignoresSafeArea()
 
             switch presenter.state {
             case .loading:
@@ -73,10 +73,10 @@ private struct HomeHeader: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("MOVIE")
                     .font(.title2.weight(.black))
-                    .foregroundStyle(CineScopeTheme.primary)
+                    .foregroundStyle(MovieTheme.primary)
                 Text("Find your next story")
                     .font(.caption)
-                    .foregroundStyle(CineScopeTheme.textSecondary)
+                    .foregroundStyle(MovieTheme.textSecondary)
             }
 
             Spacer()
@@ -84,9 +84,9 @@ private struct HomeHeader: View {
             Button(action: onSearch) {
                 Image(systemName: "magnifyingglass")
                     .font(.headline.weight(.semibold))
-                    .foregroundStyle(CineScopeTheme.textPrimary)
+                    .foregroundStyle(MovieTheme.textPrimary)
                     .frame(width: 42, height: 42)
-                    .background(CineScopeTheme.surfaceVariant)
+                    .background(MovieTheme.surfaceVariant)
                     .clipShape(Circle())
             }
             .accessibilityLabel("Search movies")
@@ -107,7 +107,7 @@ private struct HomeHero: View {
                 case .success(let image):
                     image.resizable().scaledToFill()
                 default:
-                    CineScopeTheme.surfaceVariant
+                    MovieTheme.surfaceVariant
                 }
             }
             .frame(height: 300)
@@ -115,7 +115,7 @@ private struct HomeHero: View {
             .clipped()
 
             LinearGradient(
-                colors: [.clear, CineScopeTheme.background.opacity(0.25), CineScopeTheme.background],
+                colors: [.clear, MovieTheme.background.opacity(0.25), MovieTheme.background],
                 startPoint: .top,
                 endPoint: .bottom
             )
@@ -123,20 +123,20 @@ private struct HomeHero: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("FEATURED MOVIE")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(CineScopeTheme.primary)
+                    .foregroundStyle(MovieTheme.primary)
 
                 Text(movie.title)
                     .font(.largeTitle.weight(.black))
-                    .foregroundStyle(CineScopeTheme.textPrimary)
+                    .foregroundStyle(MovieTheme.textPrimary)
                     .lineLimit(2)
 
                 HStack(spacing: 8) {
                     Label(movie.releaseYear, systemImage: "calendar")
                     Label(String(format: "%.1f", movie.voteAverage), systemImage: "star.fill")
-                        .foregroundStyle(CineScopeTheme.secondary)
+                        .foregroundStyle(MovieTheme.secondary)
                 }
                 .font(.caption)
-                .foregroundStyle(CineScopeTheme.textSecondary)
+                .foregroundStyle(MovieTheme.textSecondary)
 
                 Button(action: onWatch) {
                     Label("View details", systemImage: "play.fill")
@@ -144,7 +144,7 @@ private struct HomeHero: View {
                         .foregroundStyle(.white)
                         .padding(.horizontal, 18)
                         .padding(.vertical, 11)
-                        .background(CineScopeTheme.primary)
+                        .background(MovieTheme.primary)
                         .clipShape(Capsule())
                 }
             }
@@ -164,11 +164,11 @@ private struct HomeSectionHeader: View {
         HStack {
             Text(title)
                 .font(.title3.weight(.bold))
-                .foregroundStyle(CineScopeTheme.textPrimary)
+                .foregroundStyle(MovieTheme.textPrimary)
             Spacer()
             Button(actionTitle, action: action)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(CineScopeTheme.primary)
+                .foregroundStyle(MovieTheme.primary)
         }
         .padding(.horizontal, 16)
     }
@@ -207,9 +207,9 @@ private struct MoviePosterTile: View {
                     image.resizable().scaledToFill()
                 default:
                     ZStack {
-                        CineScopeTheme.surfaceVariant
+                        MovieTheme.surfaceVariant
                         Image(systemName: "film")
-                            .foregroundStyle(CineScopeTheme.textSecondary)
+                            .foregroundStyle(MovieTheme.textSecondary)
                     }
                 }
             }
@@ -219,7 +219,7 @@ private struct MoviePosterTile: View {
 
             Text(movie.title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(CineScopeTheme.textPrimary)
+                .foregroundStyle(MovieTheme.textPrimary)
                 .lineLimit(2)
                 .frame(width: 128, alignment: .leading)
         }
@@ -300,7 +300,7 @@ private extension Genre {
     }
 
     var gradient: LinearGradient {
-        let colors = CineScopeTheme.genreGradients[id % CineScopeTheme.genreGradients.count]
+        let colors = MovieTheme.genreGradients[id % MovieTheme.genreGradients.count]
         return LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 }

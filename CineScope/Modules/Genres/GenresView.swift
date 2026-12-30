@@ -10,7 +10,7 @@ struct GenresView: View {
 
     var body: some View {
         ZStack {
-            CineScopeTheme.background.ignoresSafeArea()
+            MovieTheme.background.ignoresSafeArea()
 
             switch presenter.state {
             case .loading:
@@ -29,7 +29,7 @@ struct GenresView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         Text("Explore official TMDB movie categories")
                             .font(.caption)
-                            .foregroundColor(CineScopeTheme.textSecondary)
+                            .foregroundColor(MovieTheme.textSecondary)
                             .padding(.horizontal, 16)
                             .padding(.top, 4)
 
@@ -37,7 +37,7 @@ struct GenresView: View {
                             ForEach(Array(genres.enumerated()), id: \.element.id) { index, genre in
                                 GenreCardView(
                                     genre: genre,
-                                    colors: CineScopeTheme.genreGradients[index % CineScopeTheme.genreGradients.count]
+                                    colors: MovieTheme.genreGradients[index % MovieTheme.genreGradients.count]
                                 ) {
                                     presenter.didSelectGenre(genre)
                                 }
@@ -52,7 +52,7 @@ struct GenresView: View {
         .onAppear {
             presenter.viewDidLoad()
         }
-        .modifier(CineScopeBackButtonModifier())
+        .modifier(MovieBackButtonModifier())
     }
 }
 

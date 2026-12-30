@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct CineScopeBackButtonModifier: ViewModifier {
+struct MovieBackButtonModifier: ViewModifier {
     @Environment(\.dismiss) private var dismiss
 
     func body(content: Content) -> some View {
@@ -24,7 +24,7 @@ struct LoadingStateView: View {
             Spacer()
             ProgressView()
                 .progressViewStyle(.circular)
-                .tint(CineScopeTheme.primary)
+                .tint(MovieTheme.primary)
                 .scaleEffect(1.2)
             Spacer()
         }
@@ -41,10 +41,10 @@ struct EmptyStateView: View {
             Spacer()
             Image(systemName: systemImage)
                 .font(.system(size: 44, weight: .regular))
-                .foregroundColor(CineScopeTheme.textSecondary)
+                .foregroundColor(MovieTheme.textSecondary)
             Text(message)
                 .font(.subheadline)
-                .foregroundColor(CineScopeTheme.textSecondary)
+                .foregroundColor(MovieTheme.textSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
             Spacer()
@@ -62,24 +62,24 @@ struct ErrorStateView: View {
             Spacer()
             Image(systemName: error.iconName)
                 .font(.system(size: 48, weight: .regular))
-                .foregroundColor(CineScopeTheme.primary)
+                .foregroundColor(MovieTheme.primary)
 
             if let title = error.title {
                 Text(title)
                     .font(.title3.weight(.semibold))
-                    .foregroundColor(CineScopeTheme.textPrimary)
+                    .foregroundColor(MovieTheme.textPrimary)
                     .multilineTextAlignment(.center)
             }
 
             Text(error.message)
                 .font(.subheadline)
-                .foregroundColor(CineScopeTheme.textSecondary)
+                .foregroundColor(MovieTheme.textSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 28)
 
             Button("Retry", systemImage: "arrow.clockwise", action: onRetry)
                 .buttonStyle(.borderedProminent)
-                .tint(CineScopeTheme.primary)
+                .tint(MovieTheme.primary)
                 .padding(.top, 8)
             Spacer()
         }
@@ -91,10 +91,10 @@ struct PaginationLoadingFooter: View {
     var body: some View {
         HStack(spacing: 10) {
             ProgressView()
-                .tint(CineScopeTheme.primary)
+                .tint(MovieTheme.primary)
             Text("Loading more...")
                 .font(.caption)
-                .foregroundColor(CineScopeTheme.textSecondary)
+                .foregroundColor(MovieTheme.textSecondary)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
@@ -109,16 +109,16 @@ struct PaginationErrorFooter: View {
         VStack(spacing: 10) {
             Text(error.message)
                 .font(.caption)
-                .foregroundColor(CineScopeTheme.onErrorContainer)
+                .foregroundColor(MovieTheme.onErrorContainer)
                 .multilineTextAlignment(.center)
 
             Button("Retry", action: onRetry)
                 .buttonStyle(.bordered)
-                .tint(CineScopeTheme.onErrorContainer)
+                .tint(MovieTheme.onErrorContainer)
         }
         .frame(maxWidth: .infinity)
         .padding(14)
-        .background(CineScopeTheme.errorContainer)
+        .background(MovieTheme.errorContainer)
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }

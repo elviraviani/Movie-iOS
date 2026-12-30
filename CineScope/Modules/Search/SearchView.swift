@@ -6,7 +6,7 @@ struct SearchView: View {
 
     var body: some View {
         ZStack {
-            CineScopeTheme.background.ignoresSafeArea()
+            MovieTheme.background.ignoresSafeArea()
 
             SearchResults(
                 state: presenter.state,
@@ -25,7 +25,7 @@ struct SearchView: View {
         .onSubmit(of: .search) {
             presenter.search(query: searchText)
         }
-        .modifier(CineScopeBackButtonModifier())
+        .modifier(MovieBackButtonModifier())
     }
 }
 
@@ -89,15 +89,15 @@ private struct SearchEmptyState: View {
         VStack(spacing: 10) {
             Image(systemName: systemImage)
                 .font(.system(size: 34))
-                .foregroundStyle(CineScopeTheme.primary)
+                .foregroundStyle(MovieTheme.primary)
 
             Text(title)
                 .font(.headline)
-                .foregroundStyle(CineScopeTheme.textPrimary)
+                .foregroundStyle(MovieTheme.textPrimary)
 
             Text(message)
                 .font(.subheadline)
-                .foregroundStyle(CineScopeTheme.textSecondary)
+                .foregroundStyle(MovieTheme.textSecondary)
                 .multilineTextAlignment(.center)
         }
         .padding(24)
@@ -115,9 +115,9 @@ private struct SearchMovieCard: View {
                     image.resizable().scaledToFill()
                 default:
                     ZStack {
-                        CineScopeTheme.surfaceVariant
+                        MovieTheme.surfaceVariant
                         Image(systemName: "film")
-                            .foregroundStyle(CineScopeTheme.textSecondary)
+                            .foregroundStyle(MovieTheme.textSecondary)
                     }
                 }
             }
@@ -127,14 +127,14 @@ private struct SearchMovieCard: View {
 
             Text(movie.title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(CineScopeTheme.textPrimary)
+                .foregroundStyle(MovieTheme.textPrimary)
                 .lineLimit(2)
 
             HStack(spacing: 4) {
                 Image(systemName: "star.fill")
-                    .foregroundStyle(CineScopeTheme.secondary)
+                    .foregroundStyle(MovieTheme.secondary)
                 Text(String(format: "%.1f", movie.voteAverage))
-                    .foregroundStyle(CineScopeTheme.textSecondary)
+                    .foregroundStyle(MovieTheme.textSecondary)
             }
             .font(.caption)
         }

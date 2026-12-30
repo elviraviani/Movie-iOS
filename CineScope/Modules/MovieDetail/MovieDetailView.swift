@@ -6,7 +6,7 @@ struct MovieDetailView: View {
 
     var body: some View {
         ZStack {
-            CineScopeTheme.background.ignoresSafeArea()
+            MovieTheme.background.ignoresSafeArea()
 
             switch presenter.detailState {
             case .loading:
@@ -29,7 +29,7 @@ struct MovieDetailView: View {
                             .padding(.top, 20)
 
                         Divider()
-                            .overlay(CineScopeTheme.outline.opacity(0.55))
+                            .overlay(MovieTheme.outline.opacity(0.55))
                             .padding(.horizontal, 16)
                             .padding(.vertical, 20)
 
@@ -44,7 +44,7 @@ struct MovieDetailView: View {
         .onAppear {
             presenter.viewDidLoad()
         }
-        .modifier(CineScopeBackButtonModifier())
+        .modifier(MovieBackButtonModifier())
     }
 
     private var currentTitle: String {
@@ -76,7 +76,7 @@ private struct MovieHeaderSection: View {
                             .resizable()
                             .aspectRatio(contentMode: .fill)
                     default:
-                        CineScopeTheme.surfaceVariant
+                        MovieTheme.surfaceVariant
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -84,7 +84,7 @@ private struct MovieHeaderSection: View {
                 .clipped()
 
                 LinearGradient(
-                    colors: [.clear, CineScopeTheme.background.opacity(0.85), CineScopeTheme.background],
+                    colors: [.clear, MovieTheme.background.opacity(0.85), MovieTheme.background],
                     startPoint: .top,
                     endPoint: .bottom
                 )
@@ -98,23 +98,23 @@ private struct MovieHeaderSection: View {
                             .resizable()
                             .aspectRatio(contentMode: .fill)
                     default:
-                        CineScopeTheme.surfaceVariant
+                        MovieTheme.surfaceVariant
                     }
                 }
                 .frame(width: 104, height: 156)
-                .background(CineScopeTheme.surfaceVariant)
+                .background(MovieTheme.surfaceVariant)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text(detail.title)
                         .font(.title3.weight(.bold))
-                        .foregroundColor(CineScopeTheme.textPrimary)
+                        .foregroundColor(MovieTheme.textPrimary)
 
                     if let tagline = detail.tagline {
                         Text(tagline)
                             .font(.caption)
                             .italic()
-                            .foregroundColor(CineScopeTheme.textSecondary)
+                            .foregroundColor(MovieTheme.textSecondary)
                     }
 
                     HStack(spacing: 8) {
@@ -123,14 +123,14 @@ private struct MovieHeaderSection: View {
                         }
                         Text(formattedVotes)
                             .font(.caption)
-                            .foregroundColor(CineScopeTheme.textSecondary)
+                            .foregroundColor(MovieTheme.textSecondary)
                     }
                     .padding(.top, 2)
 
                     if !detail.metadataLine.isEmpty {
                         Text(detail.metadataLine)
                             .font(.caption)
-                            .foregroundColor(CineScopeTheme.textSecondary)
+                            .foregroundColor(MovieTheme.textSecondary)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -143,10 +143,10 @@ private struct MovieHeaderSection: View {
                     ForEach(detail.genres) { genre in
                         Text(genre.name)
                             .font(.caption.weight(.medium))
-                            .foregroundColor(CineScopeTheme.textPrimary)
+                            .foregroundColor(MovieTheme.textPrimary)
                             .padding(.horizontal, 11)
                             .padding(.vertical, 6)
-                            .background(CineScopeTheme.surfaceVariant)
+                            .background(MovieTheme.surfaceVariant)
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                 }
@@ -163,7 +163,7 @@ private struct TrailerSection: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Official Trailer")
                 .font(.headline)
-                .foregroundColor(CineScopeTheme.textPrimary)
+                .foregroundColor(MovieTheme.textPrimary)
 
             if let trailer {
                 YouTubePlayerSection(video: trailer)
@@ -181,11 +181,11 @@ private struct OverviewSection: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Overview")
                 .font(.headline)
-                .foregroundColor(CineScopeTheme.textPrimary)
+                .foregroundColor(MovieTheme.textPrimary)
 
             Text(overview.isEmpty ? "No synopsis available." : overview)
                 .font(.subheadline)
-                .foregroundColor(CineScopeTheme.textSecondary)
+                .foregroundColor(MovieTheme.textSecondary)
                 .lineSpacing(3)
         }
     }
@@ -198,10 +198,10 @@ private struct ReviewsSection: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Image(systemName: "text.bubble")
-                    .foregroundColor(CineScopeTheme.primary)
+                    .foregroundColor(MovieTheme.primary)
                 Text("User Reviews")
                     .font(.headline)
-                    .foregroundColor(CineScopeTheme.textPrimary)
+                    .foregroundColor(MovieTheme.textPrimary)
             }
 
             switch presenter.reviewsState {
@@ -214,10 +214,10 @@ private struct ReviewsSection: View {
             case .empty:
                 Text("No user reviews yet for this movie.")
                     .font(.subheadline)
-                    .foregroundColor(CineScopeTheme.textSecondary)
+                    .foregroundColor(MovieTheme.textSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(18)
-                    .background(CineScopeTheme.surface)
+                    .background(MovieTheme.surface)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             case .loaded:
                 ForEach(presenter.reviews) { review in
@@ -257,22 +257,22 @@ private struct ReviewCardView: View {
                     default:
                         Image(systemName: "person.fill")
                             .font(.system(size: 16))
-                            .foregroundColor(CineScopeTheme.textSecondary)
+                            .foregroundColor(MovieTheme.textSecondary)
                     }
                 }
                 .frame(width: 40, height: 40)
-                .background(CineScopeTheme.surfaceVariant)
+                .background(MovieTheme.surfaceVariant)
                 .clipShape(Circle())
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(review.author)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundColor(CineScopeTheme.textPrimary)
+                        .foregroundColor(MovieTheme.textPrimary)
                         .lineLimit(1)
 
                     Text(subtitleLine)
                         .font(.caption2)
-                        .foregroundColor(CineScopeTheme.textSecondary)
+                        .foregroundColor(MovieTheme.textSecondary)
                         .lineLimit(1)
                 }
 
@@ -282,17 +282,17 @@ private struct ReviewCardView: View {
                     HStack(spacing: 3) {
                         Image(systemName: "star.fill")
                             .font(.system(size: 12))
-                            .foregroundColor(CineScopeTheme.secondary)
+                            .foregroundColor(MovieTheme.secondary)
                         Text(String(format: "%.1f", rating))
                             .font(.caption.weight(.bold))
-                            .foregroundColor(CineScopeTheme.textPrimary)
+                            .foregroundColor(MovieTheme.textPrimary)
                     }
                 }
             }
 
             Text(review.content)
                 .font(.subheadline)
-                .foregroundColor(CineScopeTheme.textPrimary.opacity(0.9))
+                .foregroundColor(MovieTheme.textPrimary.opacity(0.9))
                 .lineLimit(isExpanded ? nil : 4)
                 .onTapGesture {
                     withAnimation(.easeInOut(duration: 0.2)) {
@@ -308,12 +308,12 @@ private struct ReviewCardView: View {
                 } label: {
                     Text(isExpanded ? "Show less" : "Read more")
                         .font(.caption.weight(.semibold))
-                        .foregroundColor(CineScopeTheme.primary)
+                        .foregroundColor(MovieTheme.primary)
                 }
             }
         }
         .padding(14)
-        .background(CineScopeTheme.surface)
+        .background(MovieTheme.surface)
         .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 

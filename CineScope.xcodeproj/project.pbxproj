@@ -96,7 +96,7 @@
 		D785E95D635EFDCEB535D885 /* MoviesByGenrePresenterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoviesByGenrePresenterTests.swift; sourceTree = "<group>"; };
 		DC70C155BD67B2E1ECDECE95 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		E78FC8B665FB51FCFED3F530 /* TrailerSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailerSelector.swift; sourceTree = "<group>"; };
-		EC57B660F5EE2D88A54655C5 /* CineScope.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CineScope.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EC57B660F5EE2D88A54655C5 /* Movie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Movie.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F1F89C85DAD2EB8F4645D6A5 /* MovieDetailInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailInteractor.swift; sourceTree = "<group>"; };
 		F30711F747BE2EEE2329C1FE /* MovieDetailEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailEntity.swift; sourceTree = "<group>"; };
 		F6682D011DA5F2D13351E1A0 /* MoviesByGenreRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoviesByGenreRouter.swift; sourceTree = "<group>"; };
@@ -334,7 +334,7 @@
 		FD2F4F7C159C39635A4823A8 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				EC57B660F5EE2D88A54655C5 /* CineScope.app */,
+				EC57B660F5EE2D88A54655C5 /* Movie.app */,
 				18280C4C410D037CCE1D170F /* CineScopeTests.xctest */,
 			);
 			name = Products;
@@ -379,7 +379,7 @@
 			);
 			name = CineScope;
 			productName = CineScope;
-			productReference = EC57B660F5EE2D88A54655C5 /* CineScope.app */;
+			productReference = EC57B660F5EE2D88A54655C5 /* Movie.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -584,7 +584,7 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.cinescope;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = Movie;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -606,7 +606,7 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.cinescope;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = Movie;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

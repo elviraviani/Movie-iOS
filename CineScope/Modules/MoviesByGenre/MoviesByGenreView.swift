@@ -10,7 +10,7 @@ struct MoviesByGenreView: View {
 
     var body: some View {
         ZStack {
-            CineScopeTheme.background.ignoresSafeArea()
+            MovieTheme.background.ignoresSafeArea()
 
             switch presenter.state {
             case .loading:
@@ -57,7 +57,7 @@ struct MoviesByGenreView: View {
         .onAppear {
             presenter.viewDidLoad()
         }
-        .modifier(CineScopeBackButtonModifier())
+        .modifier(MovieBackButtonModifier())
     }
 }
 
@@ -84,7 +84,7 @@ private struct MoviePosterCard: View {
                     .frame(maxWidth: .infinity)
                     .aspectRatio(2 / 3, contentMode: .fit)
                     .clipped()
-                    .background(CineScopeTheme.surfaceVariant)
+                    .background(MovieTheme.surfaceVariant)
 
                     if movie.voteAverage > 0 {
                         RatingBadge(rating: movie.voteAverage)
@@ -95,18 +95,18 @@ private struct MoviePosterCard: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(movie.title)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundColor(CineScopeTheme.textPrimary)
+                        .foregroundColor(MovieTheme.textPrimary)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
 
                     Text(movie.releaseYear)
                         .font(.caption)
-                        .foregroundColor(CineScopeTheme.textSecondary)
+                        .foregroundColor(MovieTheme.textSecondary)
                 }
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .background(CineScopeTheme.surface)
+            .background(MovieTheme.surface)
             .clipShape(RoundedRectangle(cornerRadius: 14))
         }
         .buttonStyle(.plain)
@@ -116,10 +116,10 @@ private struct MoviePosterCard: View {
 private struct PosterPlaceholderView: View {
     var body: some View {
         ZStack {
-            CineScopeTheme.surfaceVariant
+            MovieTheme.surfaceVariant
             Image(systemName: "film")
                 .font(.system(size: 30))
-                .foregroundColor(CineScopeTheme.textSecondary.opacity(0.45))
+                .foregroundColor(MovieTheme.textSecondary.opacity(0.45))
         }
     }
 }
