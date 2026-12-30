@@ -18,7 +18,7 @@ final class HomeRouter: HomeRouterProtocol {
 
         let view = HomeView(presenter: presenter)
         let hostingController = UIHostingController(rootView: view)
-        hostingController.title = "Home"
+        hostingController.title = nil
         hostingController.view.backgroundColor = UIColor(red: 13 / 255, green: 15 / 255, blue: 20 / 255, alpha: 1)
         router.viewController = hostingController
         return hostingController
