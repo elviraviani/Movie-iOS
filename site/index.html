@@ -5,669 +5,92 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="CineScope membantu kamu menemukan film berikutnya lewat rekomendasi trending, genre, pencarian, rating, ulasan, dan trailer."
+      content="Temukan film trending, jelajahi genre, cari judul, baca ulasan, dan tonton trailer di CineScope."
     >
     <meta name="theme-color" content="#0d0f14">
-    <title>CineScope — Temukan cerita film berikutnya</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        --background: #0d0f14;
-        --surface: #161a22;
-        --surface-raised: #202633;
-        --outline: #2e3545;
-        --primary: #e53935;
-        --secondary: #f5b700;
-        --text: #f3f5f8;
-        --muted: #a0a8b8;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        background:
-          radial-gradient(ellipse at 80% 10%, rgb(229 57 53 / 11%), transparent 32rem),
-          var(--background);
-        color: var(--text);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        line-height: 1.6;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      a:focus-visible {
-        outline: 3px solid var(--secondary);
-        outline-offset: 4px;
-      }
-
-      .shell {
-        width: min(1120px, calc(100% - 48px));
-        margin: 0 auto;
-      }
-
-      .topbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 82px;
-        border-bottom: 1px solid rgb(255 255 255 / 7%);
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 11px;
-        font-size: 1.08rem;
-        font-weight: 800;
-        letter-spacing: 0.02em;
-      }
-
-      .brand-mark {
-        display: grid;
-        width: 34px;
-        height: 34px;
-        place-items: center;
-        border-radius: 11px;
-        background: var(--primary);
-        box-shadow: 0 8px 28px rgb(229 57 53 / 30%);
-      }
-
-      .brand-mark svg {
-        width: 18px;
-        fill: currentColor;
-      }
-
-      .top-link {
-        color: var(--muted);
-        font-size: 0.9rem;
-        font-weight: 650;
-        transition: color 160ms ease;
-      }
-
-      .top-link:hover {
-        color: var(--text);
-      }
-
-      .hero {
-        display: grid;
-        min-height: 620px;
-        grid-template-columns: 1.05fr 0.95fr;
-        align-items: center;
-        gap: 44px;
-        padding: 72px 0 88px;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        color: var(--secondary);
-        font-size: 0.76rem;
-        font-weight: 800;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .eyebrow::before {
-        width: 20px;
-        height: 2px;
-        background: currentColor;
-        content: "";
-      }
-
-      h1,
-      h2,
-      p {
-        margin-top: 0;
-      }
-
-      h1 {
-        max-width: 620px;
-        margin-bottom: 22px;
-        font-size: clamp(3.25rem, 7vw, 5.8rem);
-        font-weight: 850;
-        letter-spacing: -0.075em;
-        line-height: 0.99;
-      }
-
-      h1 span {
-        color: var(--primary);
-      }
-
-      .hero-copy > p {
-        max-width: 510px;
-        margin-bottom: 30px;
-        color: var(--muted);
-        font-size: 1.08rem;
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 14px;
-      }
-
-      .button {
-        display: inline-flex;
-        min-height: 48px;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 0 19px;
-        border: 1px solid var(--outline);
-        border-radius: 12px;
-        font-size: 0.91rem;
-        font-weight: 750;
-        transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
-      }
-
-      .button:hover {
-        transform: translateY(-2px);
-        border-color: #697387;
-      }
-
-      .button-primary {
-        border-color: var(--primary);
-        background: var(--primary);
-        box-shadow: 0 10px 30px rgb(229 57 53 / 22%);
-      }
-
-      .button-primary:hover {
-        border-color: #f2534f;
-        background: #f2534f;
-      }
-
-      .button svg {
-        width: 16px;
-        height: 16px;
-        fill: none;
-        stroke: currentColor;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-width: 2;
-      }
-
-      .hero-art {
-        position: relative;
-        display: grid;
-        min-height: 425px;
-        place-items: center;
-        isolation: isolate;
-      }
-
-      .hero-art::before {
-        position: absolute;
-        z-index: -1;
-        width: min(78vw, 390px);
-        aspect-ratio: 1;
-        border: 1px solid rgb(255 255 255 / 8%);
-        border-radius: 50%;
-        background: radial-gradient(circle, rgb(229 57 53 / 14%), transparent 68%);
-        content: "";
-      }
-
-      .phone {
-        position: relative;
-        width: min(276px, 74vw);
-        padding: 10px;
-        border: 1px solid #454c5a;
-        border-radius: 36px;
-        background: #090a0e;
-        box-shadow: 0 38px 100px rgb(0 0 0 / 60%), 0 0 60px rgb(229 57 53 / 12%);
-        transform: rotate(-4deg);
-      }
-
-      .phone-screen {
-        min-height: 470px;
-        overflow: hidden;
-        padding: 22px 15px 18px;
-        border-radius: 28px;
-        background: linear-gradient(160deg, #1b202b, #101218 65%);
-      }
-
-      .phone-notch {
-        width: 76px;
-        height: 16px;
-        margin: -16px auto 20px;
-        border-radius: 0 0 12px 12px;
-        background: #090a0e;
-      }
-
-      .mock-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 17px;
-      }
-
-      .mock-logo {
-        color: var(--primary);
-        font-size: 0.9rem;
-        font-weight: 900;
-        letter-spacing: 0.05em;
-      }
-
-      .mock-search {
-        display: grid;
-        width: 31px;
-        height: 31px;
-        place-items: center;
-        border-radius: 50%;
-        background: var(--surface-raised);
-        color: var(--text);
-        font-size: 0.9rem;
-      }
-
-      .mock-feature {
-        position: relative;
-        display: flex;
-        min-height: 190px;
-        flex-direction: column;
-        justify-content: flex-end;
-        overflow: hidden;
-        padding: 15px;
-        border-radius: 19px;
-        background:
-          linear-gradient(0deg, rgb(10 10 14 / 92%), transparent 80%),
-          radial-gradient(ellipse at 67% 22%, #e9a554 0, transparent 24%),
-          linear-gradient(135deg, #703941 0%, #263747 48%, #121722 100%);
-      }
-
-      .mock-feature::before,
-      .poster::before {
-        position: absolute;
-        width: 1px;
-        height: 130%;
-        top: -15%;
-        background: rgb(255 255 255 / 14%);
-        content: "";
-        transform: rotate(35deg);
-      }
-
-      .mock-feature::before {
-        left: 69%;
-      }
-
-      .mock-label {
-        color: var(--secondary);
-        font-size: 0.59rem;
-        font-weight: 850;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-      }
-
-      .mock-title {
-        margin: 4px 0 0;
-        font-size: 1.42rem;
-        font-weight: 850;
-        letter-spacing: -0.04em;
-      }
-
-      .mock-section {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin: 18px 0 9px;
-        font-size: 0.72rem;
-        font-weight: 750;
-      }
-
-      .mock-section span:last-child {
-        color: var(--primary);
-        font-size: 0.59rem;
-      }
-
-      .poster-row {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-      }
-
-      .poster {
-        position: relative;
-        height: 105px;
-        overflow: hidden;
-        border-radius: 10px;
-        background: linear-gradient(150deg, #b97739, #542f42 55%, #1e2434);
-      }
-
-      .poster::before {
-        left: 55%;
-      }
-
-      .poster:nth-child(2) {
-        background: linear-gradient(150deg, #547181, #263b54 52%, #151827);
-      }
-
-      .poster:nth-child(3) {
-        background: linear-gradient(150deg, #59836d, #2a534f 52%, #171d2a);
-      }
-
-      .floating-note {
-        position: absolute;
-        right: -3px;
-        bottom: 45px;
-        padding: 12px 16px;
-        border: 1px solid rgb(255 255 255 / 11%);
-        border-radius: 14px;
-        background: rgb(22 26 34 / 92%);
-        box-shadow: 0 14px 34px rgb(0 0 0 / 35%);
-        color: var(--muted);
-        font-size: 0.74rem;
-        backdrop-filter: blur(14px);
-        transform: rotate(4deg);
-      }
-
-      .floating-note strong {
-        display: block;
-        color: var(--text);
-        font-size: 0.86rem;
-      }
-
-      .features {
-        padding: 78px 0 94px;
-        border-top: 1px solid rgb(255 255 255 / 7%);
-      }
-
-      .section-heading {
-        max-width: 570px;
-        margin-bottom: 36px;
-      }
-
-      .section-heading h2 {
-        margin: 12px 0 10px;
-        font-size: clamp(2rem, 4vw, 3rem);
-        letter-spacing: -0.06em;
-        line-height: 1.08;
-      }
-
-      .section-heading p {
-        margin-bottom: 0;
-        color: var(--muted);
-      }
-
-      .feature-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-      }
-
-      .feature-card {
-        min-height: 220px;
-        padding: 25px;
-        border: 1px solid var(--outline);
-        border-radius: 18px;
-        background: linear-gradient(155deg, rgb(32 38 51 / 76%), rgb(22 26 34 / 72%));
-      }
-
-      .feature-icon {
-        display: grid;
-        width: 42px;
-        height: 42px;
-        margin-bottom: 25px;
-        place-items: center;
-        border: 1px solid rgb(229 57 53 / 25%);
-        border-radius: 13px;
-        background: rgb(229 57 53 / 12%);
-        color: #ff7772;
-        font-size: 1.15rem;
-      }
-
-      .feature-card h3 {
-        margin: 0 0 8px;
-        font-size: 1.05rem;
-        letter-spacing: -0.02em;
-      }
-
-      .feature-card p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .about {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 32px;
-        margin-bottom: 72px;
-        padding: 29px 32px;
-        border: 1px solid var(--outline);
-        border-radius: 18px;
-        background:
-          radial-gradient(ellipse at 100% 0%, rgb(245 183 0 / 8%), transparent 55%),
-          var(--surface);
-      }
-
-      .about h2 {
-        margin: 0 0 5px;
-        font-size: 1.12rem;
-      }
-
-      .about p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .about .button {
-        flex: 0 0 auto;
-      }
-
-      footer {
-        padding: 23px 0 30px;
-        border-top: 1px solid rgb(255 255 255 / 7%);
-        color: var(--muted);
-        font-size: 0.8rem;
-      }
-
-      .footer-content {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-      }
-
-      @media (max-width: 760px) {
-        .hero {
-          min-height: auto;
-          grid-template-columns: 1fr;
-          gap: 14px;
-          padding: 76px 0 36px;
-        }
-
-        .hero-art {
-          min-height: 435px;
-        }
-
-        .feature-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .feature-card {
-          min-height: auto;
-        }
-
-        .feature-icon {
-          margin-bottom: 18px;
-        }
-      }
-
-      @media (max-width: 500px) {
-        .shell {
-          width: min(100% - 36px, 1120px);
-        }
-
-        .topbar {
-          min-height: 70px;
-        }
-
-        .hero {
-          padding-top: 62px;
-        }
-
-        .hero-copy > p {
-          font-size: 1rem;
-        }
-
-        .hero-art {
-          min-height: 420px;
-        }
-
-        .phone {
-          width: 258px;
-        }
-
-        .phone-screen {
-          min-height: 440px;
-        }
-
-        .floating-note {
-          right: -4px;
-          bottom: 36px;
-        }
-
-        .features {
-          padding: 63px 0 70px;
-        }
-
-        .about,
-        .footer-content {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-
-        .about {
-          margin-bottom: 52px;
-          padding: 24px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          scroll-behavior: auto !important;
-          transition-duration: 0.01ms !important;
-        }
-      }
-    </style>
+    <title>CineScope — Temukan film berikutnya</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
   </head>
   <body>
-    <header class="shell topbar">
-      <a class="brand" href="#top" aria-label="CineScope, ke beranda">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 2H4v3h3L6 6Zm5 0H8l1 3h3l-1-3Zm5 0h-3l1 3h3l-1-3Zm4 0h-2l1 3h2V6h-1ZM4 11v2h16v-2H4Zm0 4v3h2l1-3H4Zm5 0-1 3h3l1-3H9Zm5 0-1 3h3l1-3h-3Zm5 0-1 3h2v-3h-1Z"/></svg>
-        </span>
-        CineScope
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="CineScope beranda">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span>CINE<span>SCOPE</span></span>
       </a>
-      <a class="top-link" href="https://github.com/elviraviani/Movie-iOS" aria-label="Lihat source code di GitHub">
-        Lihat di GitHub <span aria-hidden="true">↗</span>
-      </a>
+      <form class="search" id="search-form" role="search">
+        <label class="visually-hidden" for="search-input">Cari judul film</label>
+        <span aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Cari film..." autocomplete="off">
+        <kbd>Enter</kbd>
+      </form>
+      <button class="icon-button settings-button" id="settings-button" type="button" aria-label="Pengaturan API">
+        <span aria-hidden="true">⚙</span>
+      </button>
     </header>
 
-    <main id="top">
-      <section class="shell hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <span class="eyebrow">Temukan film favoritmu</span>
-          <h1 id="hero-title">Cerita hebat berikutnya <span>dimulai di sini.</span></h1>
-          <p>
-            Jelajahi film yang sedang ramai, temukan pilihan berdasarkan genre,
-            lalu kenali setiap cerita lewat rating, ulasan, dan trailer.
-          </p>
-          <div class="actions">
-            <a class="button button-primary" href="#fitur">
-              Jelajahi CineScope
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-            </a>
-            <a class="button" href="https://github.com/elviraviani/Movie-iOS">Lihat source code</a>
-          </div>
-        </div>
-
-        <div class="hero-art" role="img" aria-label="Ilustrasi tampilan aplikasi CineScope di ponsel">
-          <div class="phone" aria-hidden="true">
-            <div class="phone-screen">
-              <div class="phone-notch"></div>
-              <div class="mock-header">
-                <span class="mock-logo">MOVIE</span>
-                <span class="mock-search">⌕</span>
-              </div>
-              <div class="mock-feature">
-                <span class="mock-label">Pilihan hari ini</span>
-                <p class="mock-title">Stories<br>worth finding.</p>
-              </div>
-              <div class="mock-section"><span>Trending sekarang</span><span>LIHAT SEMUA →</span></div>
-              <div class="poster-row">
-                <div class="poster"></div>
-                <div class="poster"></div>
-                <div class="poster"></div>
-              </div>
-              <div class="mock-section"><span>Jelajahi genre</span><span>SEMUA →</span></div>
-              <div class="poster-row">
-                <div class="poster"></div>
-                <div class="poster"></div>
-                <div class="poster"></div>
-              </div>
-            </div>
-          </div>
-          <div class="floating-note"><strong>🎬 Pilihan tanpa batas</strong>Cari cerita yang cocok untukmu</div>
-        </div>
-      </section>
-
-      <section class="features" id="fitur" aria-labelledby="features-title">
-        <div class="shell">
-          <div class="section-heading">
-            <span class="eyebrow">Semua tentang film</span>
-            <h2 id="features-title">Dari penasaran sampai play.</h2>
-            <p>Temukan ide tontonan baru dan semua detail yang kamu butuhkan dalam satu pengalaman.</p>
-          </div>
-          <div class="feature-grid">
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">✦</div>
-              <h3>Temukan yang trending</h3>
-              <p>Lihat film populer dan jelajahi pilihan seru berdasarkan genre favoritmu.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">⌕</div>
-              <h3>Cari judul dengan cepat</h3>
-              <p>Gunakan pencarian untuk menemukan film yang sudah lama ingin kamu tonton.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">▶</div>
-              <h3>Kenali sebelum menonton</h3>
-              <p>Baca sinopsis, cek rating dan ulasan, lalu intip trailer film pilihanmu.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="shell about" aria-labelledby="about-title">
+    <main class="page">
+      <section class="app-intro" aria-labelledby="app-title">
         <div>
-          <h2 id="about-title">Dibuat untuk iPhone. Terbuka untuk dikembangkan.</h2>
-          <p>Aplikasi SwiftUI dengan arsitektur VIPER dan data film dari TMDB.</p>
+          <span class="eyebrow"><span class="live-dot"></span> KATALOG FILM</span>
+          <h1 id="app-title">Temukan film <span>untukmu.</span></h1>
+          <p>Jelajahi yang sedang ramai, pilih genre, cari judul, dan buka detail film.</p>
         </div>
-        <a class="button" href="https://github.com/elviraviani/Movie-iOS">
-          Buka repository
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </a>
+        <span class="app-status"><span class="live-dot"></span> DATA FILM OLEH TMDB</span>
       </section>
+
+      <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">PILIHAN UNTUKMU</span>
+            <h2 id="catalog-title">Sedang ramai</h2>
+          </div>
+          <span class="result-count" id="result-count"></span>
+        </div>
+        <div class="genre-list" id="genre-list" aria-label="Filter genre">
+          <button class="genre-chip is-active" type="button" data-genre="">Semua film</button>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Memuat film...</span>
+        </div>
+        <div class="movie-grid" id="movie-grid" aria-label="Daftar film"></div>
+        <button class="load-more" id="load-more" type="button" hidden>Muat film lainnya</button>
+      </section>
+
+      <footer class="footer">
+        <a class="brand footer-brand" href="./">
+          <span class="brand-mark" aria-hidden="true">▶</span>
+          <span>CINE<span>SCOPE</span></span>
+        </a>
+        <p>Data film disediakan oleh <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a>. CineScope tidak didukung atau disertifikasi oleh TMDB.</p>
+      </footer>
     </main>
 
-    <footer>
-      <div class="shell footer-content">
-        <span>© 2026 CineScope · Dibuat dengan SwiftUI</span>
-        <span>Informasi film disediakan oleh TMDB.</span>
-      </div>
-    </footer>
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form class="dialog-content" id="credentials-form">
+        <button class="dialog-close" id="settings-close" type="button" aria-label="Tutup pengaturan">×</button>
+        <span class="eyebrow">PENGATURAN AKSES</span>
+        <h2 id="settings-title">Hubungkan ke TMDB</h2>
+        <p>Masukkan TMDB API Key (v3) atau Read Access Token (v4) agar katalog film bisa dimuat. Kredensial hanya tersimpan di browser ini.</p>
+        <label for="api-key">API Key (v3)</label>
+        <input id="api-key" name="apiKey" type="password" inputmode="text" autocomplete="off" placeholder="Tempel API Key v3">
+        <div class="or-divider"><span>ATAU</span></div>
+        <label for="access-token">Read Access Token (v4)</label>
+        <input id="access-token" name="accessToken" type="password" autocomplete="off" placeholder="Tempel Read Access Token v4">
+        <p class="form-help">Belum punya kredensial? <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noreferrer">Minta API key di TMDB</a>.</p>
+        <p class="form-error" id="credentials-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="text-button" id="remove-credentials" type="button" hidden>Hapus kredensial</button>
+          <button class="primary-button" id="connect-button" type="submit">Simpan & hubungkan</button>
+        </div>
+        <p class="privacy-note">Jangan gunakan kredensial sensitif bersama. Key disimpan di local storage browser dan dikirim langsung ke TMDB.</p>
+      </form>
+    </dialog>
+
+    <dialog class="detail-dialog" id="detail-dialog" aria-label="Detail film">
+      <button class="dialog-close detail-close" id="detail-close" type="button" aria-label="Tutup detail">×</button>
+      <div id="detail-content"></div>
+    </dialog>
   </body>
 </html>
